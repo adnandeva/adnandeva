@@ -1,0 +1,32 @@
+name: Network loft
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['studio.py', '.github/workflows/loft.yml']
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: network-loft
+  cancel-in-progress: false
+jobs:
+  draw:
+    if: github.repository == 'adnandeva/adnandeva' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 studio.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Publish rendered profile
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md room.svg activity.svg about.svg labs.svg credit.svg stats.svg
+          for f in project[0-3].svg; do if test -f "$f"; then git add "$f"; fi; done
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh network loft"
+          git push origin HEAD:main
