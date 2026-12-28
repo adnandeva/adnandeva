@@ -1,5 +1,11 @@
-![Adnan Riyaz](room.svg)
+![Adnan Riyaz | Bengaluru network lab](room.svg)
 
-![About Adnan](about.svg)
+![Final-year CS student exploring networking, Linux, security and cloud](about.svg)
 
-![CCNA and Linux plans](labs.svg)
+![Commit contributions, pull requests, stars and best streak](stats.svg)
+
+![CCNA labs now, Linux and RHCSA next, then cloud security](labs.svg)
+
+![26 weeks of GitHub contributions](activity.svg)
+
+[![Weather by Open-Meteo](credit.svg)](https://open-meteo.com/)
